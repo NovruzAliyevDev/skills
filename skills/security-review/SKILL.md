@@ -29,14 +29,22 @@ One sub-agent, in the foreground. Its prompt should include:
 
 - The diff command and commit list, or the path.
 - The list of rule files from step 2.
-- The **Lens** and **Report format** below, pasted in full (the sub-agent has no other access to them).
-- The brief: "Read the target and the rule files. Report every finding in the report format. Report only what the code shows: a risk with no hunk to quote is not a finding. For each, say who can trigger it (anonymous caller, logged-in user, insider) and quote the hunk. Give the direction of the fix, not a rewrite. Under 400 words."
+- The user-level `security-audit` skill: its path, `~/.claude/skills/security-audit/SKILL.md`, and this brief: "Read that skill file and use it in **guidance mode**: a focused review of this target only. Do not run the six-phase workflow, create an output directory, write any file, or execute target code. Apply its Core principles and the attack classes in `ATTACK-CLASSES.md` beside it to the target. Follow each changed path to its last trusted decision point, including code outside the diff that the change calls or bypasses (for example a list screen's permission filter that a new endpoint should match). Report in this format, sorted by severity, then by file:
+  - `confirmed` findings with severity `critical`, `high`, `medium`, `low` or `informational`, using the skill's severity anchors. Each one: `file:line`; the lower-trust principal and what they send or do; the control that should stop them; the concrete result (who or what is affected); the smallest source fix; then the quoted evidence.
+  - `needs validation`: a source-grounded hypothesis blocked by one missing fact, with no severity. Name that fact and a safe way to check it.
+  - Bugs that were already there and that the change makes easier to reach, marked `pre-existing`.
+  - End with a verdict: **ship**, **fix first**, or **rethink**.
+  Report only what the code shows: a missing best practice with no reachable boundary violation is not a finding. Under 400 words."
+
+If that file does not exist, fall back to this skill's own lens: in place of the `security-audit` line above, paste the **Lens** and **Report format** below in full (the sub-agent has no other access to them) with the brief: "Read the target and the rule files. Report every finding in the report format. Report only what the code shows: a risk with no hunk to quote is not a finding. For each, say who can trigger it (anonymous caller, logged-in user, insider) and quote the hunk. Give the direction of the fix, not a rewrite. Under 400 words."
 
 ### 4. Present
 
-Show the report verbatim or lightly cleaned. End with one line: findings per severity and the single worst issue.
+Show the report verbatim or lightly cleaned. End with one line: findings per severity and the single worst issue. Say which lens ran: `security-audit`, or this skill's own fallback.
 
 ## Lens
+
+Fallback only, used when the `security-audit` skill is not installed.
 
 Each item reads *what it is* → *which way to fix*.
 

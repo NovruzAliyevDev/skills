@@ -11,7 +11,7 @@ Each folder under `skills/` is one skill: a `SKILL.md` with its instructions, pl
 | [delegate](skills/delegate/) | Splits a big task into independent pieces, runs each in its own subagent, and keeps the main session's context light. | Claude uses it when you ask to delegate, split up, fan out or parallelize work; you can also type `/novruzaliyev-skills:delegate`. |
 | [queue-monitor](skills/queue-monitor/) | Starts the task-queue monitor again (it exits after two idle hours) and opens it in the browser. | You type `/novruzaliyev-skills:queue-monitor`. |
 | [architecture-review](skills/architecture-review/) | Reviews a diff or a path for structural problems: dependency direction, boundary leaks, shallow modules, cycles, decisions in the wrong place. | You type `/novruzaliyev-skills:architecture-review`. |
-| [security-review](skills/security-review/) | Reviews a diff or a path for vulnerabilities visible in the code, with a quoted hunk for every finding. | You type `/novruzaliyev-skills:security-review`. |
+| [security-review](skills/security-review/) | Reviews a diff or a path for vulnerabilities visible in the code, with a quoted hunk for every finding. Uses the user-level `security-audit` skill when installed, else its own lens. | You type `/novruzaliyev-skills:security-review`. |
 | [code-quality-review](skills/code-quality-review/) | Reviews a diff or a path for what will cost the next reader or hide the next bug: swallowed failures, untested changes, dead code, loose types. | You type `/novruzaliyev-skills:code-quality-review`. |
 | [review-all](skills/review-all/) | Runs the three reviews above in parallel sub-agents and reports them side by side, one verdict per review. | You type `/novruzaliyev-skills:review-all`. |
 
@@ -244,7 +244,8 @@ verdict of **ship**, **fix first** or **rethink**. What each severity means is d
   change, cycles, decisions in the wrong place, speculative structure.
 - **security-review**: injection, missing authorization, secrets in code, sensitive data in logs or
   errors, unvalidated input, unsafe deserialization, weak crypto, SSRF and open redirects, dependency
-  changes. A risk with no hunk to quote is not a finding.
+  changes. A risk with no hunk to quote is not a finding. That list is the fallback: with the user-level
+  `security-audit` skill installed, the sub-agent uses its attack classes and severities instead.
 - **code-quality-review**: misleading names, oversized units, swallowed failures, dead code, comment
   drift, untested changes, copied logic, loose types.
 - **review-all**: the three above as parallel sub-agents, presented under their own headings, never
