@@ -14,6 +14,7 @@ Each folder under `skills/` is one skill: a `SKILL.md` with its instructions, pl
 | [security-review](skills/security-review/) | Reviews a diff or a path for vulnerabilities visible in the code, with a quoted hunk for every finding. Uses the user-level `security-audit` skill when installed, else its own lens. | You type `/novruzaliyev-skills:security-review`. |
 | [code-quality-review](skills/code-quality-review/) | Reviews a diff or a path for what will cost the next reader or hide the next bug: swallowed failures, untested changes, dead code, loose types. | You type `/novruzaliyev-skills:code-quality-review`. |
 | [review-all](skills/review-all/) | Runs the three reviews above in parallel sub-agents and reports them side by side, one verdict per review. | You type `/novruzaliyev-skills:review-all`. |
+| [sync-routines](skills/sync-routines/) | Keeps the author's Claude cloud scheduled tasks equal across accounts. Needs access to a private repository, so it works only for the author. | Claude uses it when you say "sync et"; you can also type `/novruzaliyev-skills:sync-routines`. |
 
 ## Install
 

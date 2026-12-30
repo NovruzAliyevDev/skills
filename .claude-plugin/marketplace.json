@@ -8,8 +8,8 @@
     {
       "name": "novruzaliyev-skills",
       "source": "./",
-      "version": "2.3.0",
-      "description": "task-queue, ticket-queue, queue-monitor, delegate, and the architecture, security, code quality and review-all reviewers, on Windows and macOS."
+      "version": "2.4.0",
+      "description": "task-queue, ticket-queue, queue-monitor, delegate, and the architecture, security, code quality and review-all reviewers, and sync-routines, on Windows and macOS."
     }
   ]
 }
